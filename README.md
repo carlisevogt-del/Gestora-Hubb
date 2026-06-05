@@ -71,11 +71,52 @@ Edite o arquivo `skill.md` na seção **IDs do Workspace** e preencha com os IDs
 - Google Calendar MCP configurado
 - Gmail MCP configurado (opcional — apenas para envio de relatórios)
 
+## Sub-skills por área
+
+Além da skill principal, o sistema tem sub-skills para cada área operacional da ILPI. Cada uma gerencia as planilhas do Google Drive da sua área.
+
+| Sub-skill | Comando | Quando instalar |
+|---|---|---|
+| RH e Pessoas | `/gestora-hubb:rh` | Semana 3–4 |
+| Clínica e Enfermagem | `/gestora-hubb:clinica` | Semana 3–4 (prioridade legal) |
+| Operacional e Suprimentos | `/gestora-hubb:operacional` | Mês 2 |
+| Qualidade e Indicadores | `/gestora-hubb:indicadores` | Mês 3+ |
+| Criar nova área | `/gestora-hubb:padrao` | Quando precisar de uma nova área |
+
+Como as sub-skills são instaladas junto com o clone do repositório, basta reiniciar o Claude Desktop após o `git clone` e elas já estarão disponíveis.
+
+Para criar uma sub-skill de uma área que não existe ainda, use:
+```
+gestora-hubb:padrao criar sub-skill de [nome da área]
+```
+
+Veja o guia completo em `guia/08-sub-skills.md`.
+
 ## Estrutura do repositório
 
 ```
 gestora-hubb/
-├── skill.md        ← skill principal
-├── README.md       ← este arquivo
-└── evals/          ← testes da skill (em desenvolvimento)
+├── skill.md              ← /gestora-hubb — skill principal (tarefas, agenda, relatórios)
+├── README.md             ← este arquivo
+├── padrao/
+│   └── skill.md          ← /gestora-hubb:padrao — cria novas sub-skills
+├── rh/
+│   └── skill.md          ← /gestora-hubb:rh — banco de horas, ponto, avaliações
+├── clinica/
+│   └── skill.md          ← /gestora-hubb:clinica — quedas, LPP, vacinas, medicação
+├── operacional/
+│   └── skill.md          ← /gestora-hubb:operacional — insumos, compras, estoque
+├── indicadores/
+│   └── skill.md          ← /gestora-hubb:indicadores — qualidade, conformidade, dashboard
+├── guia/                 ← documentação passo a passo (para a consultora e a cliente)
+│   ├── 00-visao-geral.md
+│   ├── 01-instalacao.md
+│   ├── 02-setup-notion.md
+│   ├── 03-capturar-tarefas.md
+│   ├── 04-planilhas-drive.md
+│   ├── 05-uso-diario.md
+│   ├── 06-relatorios.md
+│   ├── 07-roteiro-implantacao.md
+│   └── 08-sub-skills.md  ← quando e como usar sub-skills
+└── evals/                ← testes da skill (em desenvolvimento)
 ```
